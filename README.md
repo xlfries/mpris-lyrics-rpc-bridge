@@ -72,20 +72,6 @@ Create a .env file in the project directory if your configuration requires envir
 
 Lyric redactions are managed through redactions.txt. Add one word or phrase per line. Matching text is replaced with `****` when redaction is enabled.
 
-## Project Structure
-
-spotify-lyrics-rpc-bridge/
-├── backupicons/
-├── gui/
-│   ├── icons/
-│   └── app.js
-├── .gitignore
-├── dbus-test.js
-├── package.json
-├── package-lock.json
-├── redactions.txt
-└── server.js
-
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
@@ -93,3 +79,4 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 ## Disclaimer
 
 This is an independent community project and is not affiliated with, endorsed by, or officially connected to Spotify or Discord.
+Made with ❤️ by fries
