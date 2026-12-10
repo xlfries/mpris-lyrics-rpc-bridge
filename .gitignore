@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+.runtime/
+.cache/
+*.log
+
+redactions.txt
