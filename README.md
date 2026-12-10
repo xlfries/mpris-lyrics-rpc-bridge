@@ -44,10 +44,27 @@ Launch the backend:
 node server.js
 ```
 
-Launch the desktop interface in another terminal:
+Hooray you have finished:)
+
+## **GUI (Optional)**
+
+The GTK4 desktop interface is completely optional. The backend can run independently without launching the GUI.
+
+To run the backend only:
+
+```
+node server.js
+```
+
+To launch the desktop interface, open a separate terminal and run:
+
 ```
 gjs -m gui/app.js
 ```
+
+The GUI provides playback information, synchronized lyrics, playback history, and settings, but it is not required for Discord Rich Presence to work.
+
+The backend handles Spotify playback detection, lyric fetching, and Discord Rich Presence independently.
 
 ## Configuration
 
