@@ -1,76 +1,83 @@
-# Spotify Lyrics & Rich Presence Bridge
+# MPRIS Lyrics RPC Bridge
 
-A native Linux desktop application that fetches synchronized Spotify lyrics and displays them through Discord Rich Presence.
+A Linux application that retrieves synchronized lyrics from LRCLIB using MPRIS playback metadata and publishes track information through Discord Rich Presence.
 
-Spotify Lyrics & Rich Presence Bridge connects Spotify playback, synchronized lyrics, and Discord into one desktop experience.
+Spotify Desktop is the primary example player. Other compatible MPRIS players may work depending on their metadata support.
 
 ## Features
 
-- **Synchronized Lyrics:** Fetches timed lyrics and follows the currently playing track.
-- **Discord Rich Presence:** Displays the current song and lyric excerpts in your Discord activity.
-- **Native GTK4 Interface:** A dedicated desktop GUI built with GTK4 and GJS.
-- **Live Playback Updates:** Tracks changes in playback, position, and currently playing songs.
-- **Lyric Redaction:** Hide selected words or phrases in the GUI and Discord presence.
-- **Playback History:** Keeps a session history of recently played tracks.
-- **Artwork Support:** Displays album artwork and track information.
-- **Customizable Presence:** Configure Discord presence and lyric timing behavior.
+- **MPRIS Playback Detection:** Reads playback metadata and state through D-Bus.
+- **Playerctl Fallback:** Provides an alternative playback detection backend.
+- **Synchronized Lyrics:** Retrieves timed lyrics from LRCLIB and follows playback position.
+- **Discord Rich Presence:** Displays track information and lyric excerpts in Discord.
+- **GTK4 Interface:** Optional desktop interface built with GTK4 and GJS.
+- **Lyric Redaction:** Replaces configured words and phrases when redaction is enabled.
+- **Playback History:** Maintains a session history of recently played tracks.
+- **Album Artwork:** Displays available track artwork.
+- **Configurable Playback Behavior:** Supports configurable lyric timing and presence settings.
 
 ## Requirements
 
+### Headless
+
 - Linux
 - Node.js
+- D-Bus
+- An MPRIS-compatible media player
+- Discord desktop client
+- playerctl for fallback playback detection
+
+### GUI
+
+All headless requirements, plus:
+
 - GTK4
 - GJS
-- A running Spotify desktop client
-- Discord desktop client
-- playerctl
-- D-Bus support
+
+Spotify Desktop is used in the examples below.
 
 ## Installation
 
 Clone the repository:
+
 ```
-git clone https://github.com/xlfries/spotify-lyrics-rpc-bridge.git
-cd spotify-lyrics-rpc-bridge
+git clone https://github.com/xlfries/mpris-lyrics-rpc-bridge
+cd mpris-lyrics-rpc-bridge
 ```
 
 Install dependencies:
+
 ```
 npm install
 ```
 
-Launch the backend:
-```
-node server.js
-```
+## Running
 
-Hooray you have finished:)
+### Headless
 
-## **GUI (Optional)**
-
-The GTK4 desktop interface is completely optional. The backend can run independently without launching the GUI.
-
-To run the backend only:
+Run the backend directly in a terminal:
 
 ```
 node server.js
 ```
 
-To launch the desktop interface, open a separate terminal and run:
+The headless backend operates without the GTK4 interface.
+
+### GUI (Optional)
+
+Launch the desktop interface separately:
 
 ```
 gjs -m gui/app.js
 ```
 
-The GUI provides playback information, synchronized lyrics, playback history, and settings, but it is not required for Discord Rich Presence to work.
-
-The backend handles Spotify playback detection, lyric fetching, and Discord Rich Presence independently.
+The GUI connects to the backend and provides playback information, synchronized lyrics, history, and settings.
 
 ## Configuration
 
-Create a .env file in the project directory if your configuration requires environment variables.
+Create a .env file in the project directory if environment variables are required.
 
-Lyric redactions are managed through redactions.txt. Add one word or phrase per line. Matching text is replaced with `****` when redaction is enabled.
+Lyric redactions are configured in redactions.txt. Add one word or phrase per line. Matching text is replaced with `****` when redaction is enabled.
 
 ## License
 
@@ -79,4 +86,5 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 ## Disclaimer
 
 This is an independent community project and is not affiliated with, endorsed by, or officially connected to Spotify or Discord.
-Made with ❤️ by fries
+
+Made by xlfries.
