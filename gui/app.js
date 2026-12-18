@@ -6,7 +6,7 @@ import GLib from "gi://GLib";
 import Gdk from "gi://Gdk";
 import Pango from "gi://Pango";
 
-const APP_ID = "com.xlfries.SpotifyLyricsRPC";
+const APP_ID = "com.xlfries.MPRISLyricsRPCBridge";
 const ROOT = GLib.get_current_dir();
 const SOCKET_PATH = `${ROOT}/.runtime/bridge.sock`;
 const ICON_DIR = `${ROOT}/gui/icons`;
@@ -364,7 +364,7 @@ const application = new Adw.Application({
 application.connect("activate", app => {
     const window = new Gtk.ApplicationWindow({
         application: app,
-        title: "Spotify Lyrics RPC",
+        title: "MPRIS Lyrics RPC Bridge",
         default_width: 1120,
         default_height: 760
     });
@@ -380,7 +380,7 @@ application.connect("activate", app => {
 
     titlebar.add_css_class("titlebar");
 
-    const titlebarTitle = makeLabel("Spotify Lyrics RPC");
+    const titlebarTitle = makeLabel("MPRIS Lyrics RPC Bridge");
     titlebarTitle.add_css_class("titlebar-title");
     titlebarTitle.set_margin_start(8);
     titlebarTitle.set_hexpand(true);
@@ -691,7 +691,7 @@ application.connect("activate", app => {
     trackTitle.add_css_class("track-title");
     trackInfo.append(trackTitle);
 
-    const trackArtist = makeLabel("Start playing something on Spotify");
+    const trackArtist = makeLabel("Start playing music");
     trackArtist.add_css_class("track-artist");
     trackInfo.append(trackArtist);
 
@@ -1021,9 +1021,14 @@ application.connect("activate", app => {
     settingsPage.append(aboutCard);
 
     aboutCard.append(makeLabel("ABOUT", "card-title"));
-    aboutCard.append(makeLabel("Spotify Lyrics RPC Bridge"));
-    aboutCard.append(makeLabel("Native GTK4 desktop interface"));
-    aboutCard.append(makeLabel("Backend communication through a local Unix socket.", "muted"));
+    aboutCard.append(makeLabel("MPRIS Lyrics RPC Bridge"));
+    aboutCard.append(makeLabel("Synchronized lyrics and Discord Rich Presence for Linux."));
+    aboutCard.append(makeLabel("Playback: MPRIS over D-Bus", "muted"));
+    aboutCard.append(makeLabel("Fallback: playerctl", "muted"));
+    aboutCard.append(makeLabel("Lyrics: LRCLIB", "muted"));
+    aboutCard.append(makeLabel("Presence: Discord Rich Presence", "muted"));
+    aboutCard.append(makeLabel("Native GTK4 desktop interface with a shared backend.", "muted"));
+    aboutCard.append(makeLabel("Licensed under the MIT License.", "muted"));
 
     pages.add_named(settingsPage, "Settings");
 
@@ -1126,7 +1131,7 @@ application.connect("activate", app => {
 
         if (!track) {
             trackTitle.set_label("Nothing playing");
-            trackArtist.set_label("Start playing something on Spotify");
+            trackArtist.set_label("Start playing music");
             trackAlbum.set_label("");
             trackTime.set_label("0:00 / 0:00");
             progress.set_fraction(0);

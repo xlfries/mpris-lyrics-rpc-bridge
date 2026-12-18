@@ -699,11 +699,11 @@ class DiscordPresence {
 
 
 build(track, lyric) {
-    const album = clean(track.album || track.artist || "Spotify");
-    const fallback = clean(track.artist || "Listening to Spotify");
+    const album = clean(track.album || track.artist || "Unknown Album");
+    const fallback = clean(track.artist || "Unknown Artist");
     const source = clean(lyric);
 
-    const STATE_LIMIT = 36;
+    const STATE_LIMIT = 34;
     const LARGE_TEXT_LIMIT = 28;
 
     const fitText = (value, limit) => {
@@ -766,7 +766,7 @@ build(track, lyric) {
         state: fitText(split.first || fallback, STATE_LIMIT),
         instance: false,
         largeImageText: fitText(split.remaining || album, LARGE_TEXT_LIMIT),
-        smallImageText: "Spotify"
+        smallImageText: "MPRIS Lyrics RPC Bridge"
     };
 
     const image = track.artwork || CONFIG.assetKey;
@@ -1552,7 +1552,7 @@ async function main() {
         process.exit(0);
     }
 
-    log("Starting Spotify Lyrics RPC Bridge 4.3", C.magenta);
+    log("Starting MPRIS Lyrics RPC Bridge 2.0.0", C.magenta);
     log(`Player: ${CONFIG.player}`, C.cyan);
     log(`Polling: ${CONFIG.pollMs}ms`, C.cyan);
     log(`RPC limit: ${CONFIG.maxPerWindow}/${CONFIG.windowMs}ms`, C.cyan);
